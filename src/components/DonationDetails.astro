@@ -1,0 +1,50 @@
+---
+import { account, formatIban } from "../data/site";
+
+const facts = [
+	{ label: "Клиент", value: account.holder },
+	{ label: "ЕИК / БУЛСТАТ", value: account.eik },
+	{ label: "Банка", value: account.bank },
+	{ label: "BIC", value: account.bic },
+	{ label: "IBAN", value: formatIban(account.iban) },
+	{ label: "Валута", value: account.currency },
+	{ label: "Основание", value: "Дарение за храма" },
+];
+---
+
+<p class="text-lg leading-8">
+	Банков превод в евро по сметката на {account.holder}.
+</p>
+
+<dl class="mt-8 divide-y divide-line border-y border-line">
+	{
+		facts.map((fact) => (
+			<div class="grid gap-1 py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6">
+				<dt class="text-sm text-muted">{fact.label}</dt>
+				<dd class:list={["leading-7", fact.label === "IBAN" || fact.label === "BIC" ? "font-mono tracking-wide" : ""]}>
+					{fact.value}
+				</dd>
+			</div>
+		))
+	}
+</dl>
+
+<button type="button" data-copy-iban class="mt-8 border border-ink px-5 py-2 text-base tracking-wide">
+	Копирай IBAN
+</button>
+<p data-copy-status class="mt-3 text-sm text-muted" role="status"></p>
+
+<script>
+	const button = document.querySelector("[data-copy-iban]");
+	const status = document.querySelector("[data-copy-status]");
+	const iban = "BG52IABG80981402442201";
+
+	button?.addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText(iban);
+			if (status) status.textContent = "IBAN е копиран.";
+		} catch {
+			if (status) status.textContent = "Копирането не успя. Маркирайте IBAN и го копирайте ръчно.";
+		}
+	});
+</script>

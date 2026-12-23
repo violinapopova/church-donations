@@ -1,0 +1,262 @@
+---
+import { parish, photos } from "../data/site";
+
+const slides = photos.filter((photo) => !photo.src.endsWith("church-7.png"));
+---
+
+<section
+	class="hero-carousel relative min-h-[70vh] border-b border-line"
+	aria-roledescription="въртележка"
+	aria-label="Снимки от галерията"
+	data-hero-carousel
+>
+	<div class="absolute inset-0 overflow-hidden">
+		<div class="hero-track flex h-full" data-hero-track>
+			<div class="hero-slide h-full w-full shrink-0 overflow-hidden">
+				<img src={slides[slides.length - 1].src} alt="" class="h-full w-full object-cover" width="700" height="467" aria-hidden="true" />
+			</div>
+			{
+				slides.map((photo, index) => (
+					<div
+						class:list={["hero-slide h-full w-full shrink-0 overflow-hidden", index === 0 && "is-active"]}
+						data-hero-frame
+					>
+						<img
+							src={photo.src}
+							alt={photo.alt}
+							class="h-full w-full object-cover"
+							width="700"
+							height="467"
+							data-hero-slide
+							aria-hidden={index === 0 ? "false" : "true"}
+						/>
+					</div>
+				))
+			}
+			<div class="hero-slide h-full w-full shrink-0 overflow-hidden">
+				<img src={slides[0].src} alt="" class="h-full w-full object-cover" width="700" height="467" aria-hidden="true" />
+			</div>
+		</div>
+	</div>
+	<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"></div>
+	<div class="relative mx-auto flex min-h-[70vh] max-w-6xl items-end px-5 pt-24 pb-24 md:px-8">
+		<div class="max-w-xl text-white">
+			<p class="text-sm tracking-[0.22em] uppercase text-white/80">{parish.place}</p>
+			<slot />
+		</div>
+	</div>
+	<div class="absolute inset-x-0 bottom-5 z-10 mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+		<div class="flex gap-2">
+			<button
+				type="button"
+				class="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/70 bg-black/35 text-white"
+				data-hero-prev
+				aria-label="Предишна снимка"
+			>
+				‹
+			</button>
+			<button
+				type="button"
+				class="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/70 bg-black/35 text-white"
+				data-hero-next
+				aria-label="Следваща снимка"
+			>
+				›
+			</button>
+		</div>
+		<p class="text-sm text-white md:hidden" data-hero-count>1 / {slides.length}</p>
+		<div class="hidden flex-wrap justify-end gap-1 md:flex" data-hero-dots>
+			{
+				slides.map((photo, index) => (
+					<button
+						type="button"
+						class="hero-dot min-h-11 min-w-8"
+						data-hero-dot={index}
+						aria-label={`Снимка ${index + 1}: ${photo.alt}`}
+						aria-current={index === 0 ? "true" : undefined}
+					/>
+				))
+			}
+		</div>
+	</div>
+	<p class="sr-only" data-hero-status aria-live="polite"></p>
+</section>
+
+<style>
+	.hero-track {
+		width: 100%;
+		transform: translateX(-100%);
+		transition: transform 700ms ease;
+	}
+
+	.hero-slide {
+		flex-basis: 100%;
+	}
+
+	.hero-slide.is-active img {
+		animation: hero-kenburns 5.5s ease-out forwards;
+	}
+
+	@keyframes hero-kenburns {
+		from {
+			transform: scale(1);
+		}
+		to {
+			transform: scale(1.08);
+		}
+	}
+
+	.hero-dot {
+		position: relative;
+	}
+
+	.hero-dot::after {
+		content: "";
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 0.65rem;
+		height: 0.65rem;
+		border: 1px solid #fff;
+		border-radius: 999px;
+		background: transparent;
+		transform: translate(-50%, -50%);
+	}
+
+	.hero-dot[aria-current="true"]::after {
+		background: #fff;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-track,
+		.hero-slide.is-active img {
+			transition: none;
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	const carousel = document.querySelector("[data-hero-carousel]");
+	if (carousel instanceof HTMLElement) {
+		const track = carousel.querySelector("[data-hero-track]");
+		const slides = [...carousel.querySelectorAll("[data-hero-slide]")];
+		const frames = [...carousel.querySelectorAll("[data-hero-frame]")];
+		const dots = [...carousel.querySelectorAll("[data-hero-dot]")];
+		const status = carousel.querySelector("[data-hero-status]");
+		const count = carousel.querySelector("[data-hero-count]");
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		let index = 0;
+		let trackIndex = 1;
+		let timer = 0;
+		let wrapTimer = 0;
+		let paused = false;
+
+		function setTrack(position: number, animate: boolean) {
+			if (!(track instanceof HTMLElement)) return;
+			track.style.transition = animate && !reduceMotion ? "transform 700ms ease" : "none";
+			track.style.transform = `translateX(-${position * 100}%)`;
+			trackIndex = position;
+		}
+
+		function markActive() {
+			slides.forEach((slide, slideIndex) => {
+				const active = slideIndex === index;
+				frames[slideIndex]?.classList.toggle("is-active", active);
+				slide.setAttribute("aria-hidden", active ? "false" : "true");
+			});
+			dots.forEach((dot, dotIndex) => {
+				if (dotIndex === index) dot.setAttribute("aria-current", "true");
+				else dot.removeAttribute("aria-current");
+			});
+			const alt = slides[index]?.getAttribute("alt") ?? "";
+			if (status) status.textContent = `Снимка ${index + 1} от ${slides.length}. ${alt}`;
+			if (count) count.textContent = `${index + 1} / ${slides.length}`;
+		}
+
+		function settleWrap() {
+			if (trackIndex === 0) setTrack(slides.length, false);
+			if (trackIndex === slides.length + 1) setTrack(1, false);
+		}
+
+		function show(next: number) {
+			window.clearTimeout(wrapTimer);
+			settleWrap();
+			if (track instanceof HTMLElement) track.offsetHeight;
+
+			const target = (next + slides.length) % slides.length;
+			const wrappingForward = index === slides.length - 1 && target === 0;
+			const wrappingBack = index === 0 && target === slides.length - 1;
+			index = target;
+			markActive();
+
+			if (reduceMotion) {
+				setTrack(index + 1, false);
+				return;
+			}
+
+			if (wrappingForward) setTrack(slides.length + 1, true);
+			else if (wrappingBack) setTrack(0, true);
+			else setTrack(index + 1, true);
+			wrapTimer = window.setTimeout(settleWrap, 800);
+		}
+
+		track?.addEventListener("transitionend", (event) => {
+			if (event.target !== track) return;
+			settleWrap();
+		});
+
+		function stop() {
+			window.clearInterval(timer);
+			timer = 0;
+		}
+
+		function start() {
+			if (reduceMotion || paused || slides.length < 2) return;
+			stop();
+			timer = window.setInterval(() => show(index + 1), 5500);
+		}
+
+		carousel.querySelector("[data-hero-prev]")?.addEventListener("click", () => {
+			show(index - 1);
+			start();
+		});
+		carousel.querySelector("[data-hero-next]")?.addEventListener("click", () => {
+			show(index + 1);
+			start();
+		});
+		dots.forEach((dot) => {
+			dot.addEventListener("click", () => {
+				show(Number(dot.getAttribute("data-hero-dot")));
+				start();
+			});
+		});
+
+		carousel.addEventListener("focusin", () => {
+			paused = true;
+			stop();
+		});
+		carousel.addEventListener("focusout", (event) => {
+			if (event.relatedTarget instanceof Node && carousel.contains(event.relatedTarget)) return;
+			paused = false;
+			start();
+		});
+		carousel.addEventListener("keydown", (event) => {
+			if (!(event instanceof KeyboardEvent)) return;
+			if (event.key === "ArrowLeft") {
+				event.preventDefault();
+				show(index - 1);
+			}
+			if (event.key === "ArrowRight") {
+				event.preventDefault();
+				show(index + 1);
+			}
+		});
+
+		document.addEventListener("visibilitychange", () => {
+			if (document.hidden) stop();
+			else start();
+		});
+
+		start();
+	}
+</script>

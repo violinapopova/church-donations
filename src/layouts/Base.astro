@@ -1,0 +1,112 @@
+---
+import "../styles/global.css";
+import { nav, parish } from "../data/site";
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<!doctype html>
+<html lang="bg">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#4d4a44" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Oranienbaum&family=Source+Sans+3:wght@400;600&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+	</head>
+	<body class:list={["min-h-dvh", path === "/" && "is-home"]}>
+		<a
+			href="#content"
+			class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-sheet focus:px-3 focus:py-2"
+		>
+			Към съдържанието
+		</a>
+
+		<header class="site-header">
+			<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+				<a href="/" class="min-w-0 shrink font-display text-[clamp(1.5rem,2.6vw,2.2rem)] leading-none tracking-[0.03em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
+					{parish.name}
+				</a>
+				<details class="lg:hidden">
+					<summary class="flex min-h-11 cursor-pointer list-none items-center px-2 text-base tracking-wide">Меню</summary>
+					<nav class="absolute inset-x-0 top-full grid gap-1 bg-[rgba(61,58,53,0.96)] px-5 py-3 text-base" aria-label="Страници">
+						{
+							nav.map((item) => (
+								<a
+									href={item.href}
+									class:list={["flex min-h-11 items-center hover:underline", path === item.href && "underline"]}
+									aria-current={path === item.href ? "page" : undefined}
+								>
+									{item.label}
+								</a>
+							))
+						}
+					</nav>
+				</details>
+				<nav class="hidden items-center gap-x-5 text-base whitespace-nowrap lg:flex" aria-label="Страници">
+					{
+						nav.map((item) => (
+							<a
+								href={item.href}
+								class:list={["hover:underline", path === item.href && "underline"]}
+								aria-current={path === item.href ? "page" : undefined}
+							>
+								{item.label}
+							</a>
+						))
+					}
+				</nav>
+			</div>
+		</header>
+
+		<main id="content">
+			<slot />
+		</main>
+
+		<footer class="border-t border-line">
+			<div class="mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
+				<div>
+					<p class="font-display text-3xl">{parish.name}</p>
+					<p class="mt-2 text-sm text-muted">{parish.place}</p>
+					<p class="mt-4 text-sm leading-6">{parish.address}</p>
+					<p class="text-sm leading-6">{parish.hours}</p>
+				</div>
+				<div class="text-sm leading-7">
+					<p class="text-sm tracking-[0.16em] text-muted uppercase">Връзка</p>
+					<p class="mt-2">{parish.priest}</p>
+					<p>{parish.phone}</p>
+					<p>{parish.email}</p>
+				</div>
+				<div class="text-sm leading-7">
+					<p class="text-sm tracking-[0.16em] text-muted uppercase">На сайта</p>
+					<p class="mt-2"><a class="underline decoration-dash underline-offset-4" href="/donate">Направи дарение</a></p>
+					<p><a class="underline decoration-dash underline-offset-4" href="/contacts">Как да стигна</a></p>
+				</div>
+			</div>
+		</footer>
+		{
+			path === "/" && (
+				<script>
+					const syncHeader = () => {
+						document.body.classList.toggle("is-scrolled", window.scrollY > 24);
+					};
+					syncHeader();
+					window.addEventListener("scroll", syncHeader, { passive: true });
+				</script>
+			)
+		}
+	</body>
+</html>
