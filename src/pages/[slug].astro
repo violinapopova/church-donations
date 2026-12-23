@@ -15,7 +15,7 @@ if (!page) {
 const rosenPhoto = photos.find((photo) => photo.src.endsWith("church-10.png"));
 ---
 
-<Base title={`${page.title} — ${parish.name}`} description={page.lead}>
+<Base title={`${page.title} — ${parish.name}, ${parish.place}`} description={page.description}>
 	<article class="mx-auto max-w-3xl px-5 py-14 md:px-8">
 		<p class="text-sm tracking-[0.18em] text-muted uppercase">{parish.place}</p>
 		<h1 class="mt-3 font-display text-5xl">{page.title}</h1>
@@ -50,7 +50,13 @@ const rosenPhoto = photos.find((photo) => photo.src.endsWith("church-10.png"));
 			page.body.length > 0 && (
 				<div class="mt-8 space-y-4 leading-7">
 					{page.body.map((paragraph) => (
-						<p>{paragraph}</p>
+						<p>
+							{slug === "contacts" && paragraph === parish.phone ? (
+								<a class="underline decoration-dash underline-offset-4" href="tel:+359877264772">{paragraph}</a>
+							) : (
+								paragraph
+							)}
+						</p>
 					))}
 				</div>
 			)

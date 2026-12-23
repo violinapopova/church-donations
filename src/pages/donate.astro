@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import DonationDetails from "../components/DonationDetails.astro";
-import { account, parish } from "../data/site";
+import { parish, seo } from "../data/site";
 ---
 
-<Base title={`Направи дарение — ${parish.name}`} description={`Банкова сметка за дарение към ${account.holder}.`}>
+<Base title={seo.donateTitle} description={seo.donateDescription}>
 	<article class="mx-auto max-w-3xl px-5 py-14 md:px-8">
 		<p class="text-sm tracking-[0.18em] text-muted uppercase">{parish.place}</p>
 		<h1 class="mt-3 font-display text-5xl leading-tight">Направи дарение</h1>

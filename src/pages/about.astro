@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { parish, photos, storySources } from "../data/site";
+import { parish, photos, seo, storySources } from "../data/site";
 
 const rosenPhoto = photos.find((photo) => photo.src.endsWith("church-10.png"));
 
@@ -25,10 +25,7 @@ const milestones = [
 ];
 ---
 
-<Base
-	title={`За храма — ${parish.name}`}
-	description="Как с. Церово издига първия си храм, „Свети Пантелеймон“."
->
+<Base title={seo.aboutTitle} description={seo.aboutDescription}>
 	<article class="mx-auto max-w-3xl px-5 py-14 md:px-8">
 		<p class="text-sm tracking-[0.18em] text-muted uppercase">{parish.place} · Благоевград</p>
 		<h1 class="mt-3 font-display text-5xl leading-tight">Вярата, която вдигна храма</h1>
