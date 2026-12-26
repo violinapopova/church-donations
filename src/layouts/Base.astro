@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Analytics from "@vercel/analytics/astro";
 import { nav, parish, photos, seo, siteUrl } from "../data/site";
 
 interface Props {
@@ -62,6 +63,7 @@ const schema = {
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
+		<Analytics />
 	</head>
 	<body class:list={["min-h-dvh", path === "/" && "is-home"]}>
 		<a
