@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import Analytics from "@vercel/analytics/astro";
-import { seoImage, siteUrl } from "../data/site";
+import { seoImage, seoImageHeight, seoImageType, seoImageWidth, siteUrl } from "../data/site";
 import {
 	getDictionary,
 	getLocale,
@@ -80,11 +80,16 @@ const alternates = locales.map((code) => ({
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:secure_url" content={ogImage} />
+		<meta property="og:image:type" content={seoImageType} />
+		<meta property="og:image:width" content={String(seoImageWidth)} />
+		<meta property="og:image:height" content={String(seoImageHeight)} />
 		<meta property="og:image:alt" content={dict.seo.ogImageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={dict.seo.ogImageAlt} />
 		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -106,11 +111,17 @@ const alternates = locales.map((code) => ({
 
 		<header class="site-header">
 			<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
-				<a href={localizePath(locale, "/")} class="min-w-0 shrink font-display text-[clamp(1.5rem,2.6vw,2.2rem)] leading-none tracking-[0.03em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
+				<a href={localizePath(locale, "/")} class="site-brand min-w-0 shrink font-display text-[clamp(1.5rem,2.6vw,2.2rem)] leading-none tracking-[0.03em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
 					{dict.parish.name}
 				</a>
-				<details class="lg:hidden">
-					<summary class="flex min-h-11 cursor-pointer list-none items-center px-2 text-base tracking-wide">{dict.ui.menu}</summary>
+				<details class="ml-auto lg:hidden">
+					<summary class="menu-toggle" aria-label={dict.ui.menu}>
+						<span class="menu-toggle-icon" aria-hidden="true">
+							<span></span>
+							<span></span>
+							<span></span>
+						</span>
+					</summary>
 					<nav class="absolute inset-x-0 top-full grid gap-1 bg-[rgba(61,58,53,0.96)] px-5 py-3 text-base" aria-label={dict.ui.navAria}>
 						{
 							dict.nav.map((item) => {
@@ -146,7 +157,7 @@ const alternates = locales.map((code) => ({
 						</div>
 					</nav>
 				</details>
-				<nav class="hidden items-center gap-x-5 text-base whitespace-nowrap lg:flex" aria-label={dict.ui.navAria}>
+				<nav class="ml-auto hidden items-center gap-x-5 text-base whitespace-nowrap lg:flex" aria-label={dict.ui.navAria}>
 					{
 						dict.nav.map((item) => {
 							const href = localizePath(locale, item.href);

@@ -13,7 +13,10 @@ export const photoSrcs = [
 	"/photos/church-10.png",
 ];
 
-export const seoImage = "/photos/church-9.png";
+export const seoImage = "/og-image.jpg";
+export const seoImageWidth = 1200;
+export const seoImageHeight = 630;
+export const seoImageType = "image/jpeg";
 
 export const mapQuery = 'Църква "Св.Панталеймон", 2708 Покровник';
 export const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;

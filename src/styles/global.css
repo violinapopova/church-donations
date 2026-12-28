@@ -110,8 +110,54 @@ button {
 	position: static;
 }
 
+.menu-toggle {
+	display: flex;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	cursor: pointer;
+	align-items: center;
+	justify-content: center;
+	list-style: none;
+}
+
+.menu-toggle::-webkit-details-marker {
+	display: none;
+}
+
+.menu-toggle-icon {
+	display: grid;
+	width: 1.35rem;
+	gap: 5px;
+}
+
+.menu-toggle-icon span {
+	display: block;
+	height: 2px;
+	border-radius: 9999px;
+	background: #fff;
+	transition:
+		transform 160ms ease,
+		opacity 160ms ease;
+}
+
+.site-header details[open] .menu-toggle-icon span:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.site-header details[open] .menu-toggle-icon span:nth-child(2) {
+	opacity: 0;
+}
+
+.site-header details[open] .menu-toggle-icon span:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
 .lang-switch {
 	letter-spacing: 0.04em;
+}
+
+.site-brand {
+	transition: opacity 160ms ease;
 }
 
 body.is-home .site-header {
@@ -122,6 +168,11 @@ body.is-home .site-header {
 	border-bottom: 0;
 	backdrop-filter: none;
 	-webkit-backdrop-filter: none;
+}
+
+body.is-home:not(.is-scrolled) .site-header:not(:has(details[open])) .site-brand:not(:focus-visible) {
+	opacity: 0;
+	pointer-events: none;
 }
 
 body.is-home.is-scrolled .site-header,
@@ -141,5 +192,10 @@ body.is-home .site-header:has(details[open]) {
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
+	}
+
+	.site-brand,
+	.menu-toggle-icon span {
+		transition: none;
 	}
 }
