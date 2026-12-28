@@ -66,6 +66,9 @@ export type Dictionary = {
 		onSite: string;
 		donate: string;
 		directions: string;
+		mapAddress: string;
+		mapTitle: string;
+		openMap: string;
 		photoCredit: string;
 		galleryCredit: string;
 		gatheringCaption: string;

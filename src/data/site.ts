@@ -15,6 +15,10 @@ export const photoSrcs = [
 
 export const seoImage = "/photos/church-9.png";
 
+export const mapQuery = 'Църква "Св.Панталеймон", 2708 Покровник';
+export const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
+export const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+
 export const account = {
 	holder: "ЦЪРКВА СВЕТИ ПАНТЕЛЕЙМОН С.ЦЕРОВО",
 	iban: "BG52IABG80981402442201",

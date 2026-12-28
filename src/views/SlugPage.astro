@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { mapEmbedUrl, mapLinkUrl } from "../data/site";
 import { getDictionary, getPhotos, type Locale } from "../i18n";
 
 interface Props {
@@ -62,6 +63,32 @@ const rosenPhoto = photos.find((photo) => photo.src.endsWith("church-10.png"));
 						</p>
 					))}
 				</div>
+			)
+		}
+		{
+			slug === "contacts" && (
+				<section class="mt-12 border-t border-line pt-10">
+					<h2 class="font-display text-4xl">{dict.ui.directions}</h2>
+					<p class="mt-4 text-lg leading-8">{dict.ui.mapAddress}</p>
+					<iframe
+						class="mt-6 aspect-[4/3] w-full border-0"
+						src={mapEmbedUrl}
+						title={dict.ui.mapTitle}
+						loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"
+						allowfullscreen
+					></iframe>
+					<p class="mt-4">
+						<a
+							class="underline decoration-dash underline-offset-4"
+							href={mapLinkUrl}
+							target="_blank"
+							rel="noreferrer"
+						>
+							{dict.ui.openMap}
+						</a>
+					</p>
+				</section>
 			)
 		}
 		{slug === "gallery" && (
