@@ -1,15 +1,5 @@
 ---
-import Base from "../layouts/Base.astro";
-import DonationDetails from "../components/DonationDetails.astro";
-import { parish, seo } from "../data/site";
+import DonatePage from "../views/DonatePage.astro";
 ---
 
-<Base title={seo.donateTitle} description={seo.donateDescription}>
-	<article class="mx-auto max-w-3xl px-5 py-14 md:px-8">
-		<p class="text-sm tracking-[0.18em] text-muted uppercase">{parish.place}</p>
-		<h1 class="mt-3 font-display text-5xl leading-tight">Направи дарение</h1>
-		<div class="mt-10">
-			<DonationDetails />
-		</div>
-	</article>
-</Base>
+<DonatePage locale="bg" />

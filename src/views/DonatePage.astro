@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import DonationDetails from "../components/DonationDetails.astro";
+import { getDictionary, type Locale } from "../i18n";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<Base title={dict.seo.donateTitle} description={dict.seo.donateDescription} locale={locale}>
+	<article class="mx-auto max-w-3xl px-5 py-14 md:px-8">
+		<p class="text-sm tracking-[0.18em] text-muted uppercase">{dict.parish.place}</p>
+		<h1 class="mt-3 font-display text-5xl leading-tight">{dict.ui.donate}</h1>
+		<div class="mt-10">
+			<DonationDetails locale={locale} />
+		</div>
+	</article>
+</Base>

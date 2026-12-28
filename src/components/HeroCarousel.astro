@@ -1,14 +1,22 @@
 ---
-import { parish, photos } from "../data/site";
+import { getDictionary, getPhotos, type Locale } from "../i18n";
 
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const photos = getPhotos(locale);
 const slides = photos.filter((photo) => !photo.src.endsWith("church-7.png"));
 ---
 
 <section
 	class="hero-carousel relative min-h-[70vh] border-b border-line"
-	aria-roledescription="въртележка"
-	aria-label="Снимки от галерията"
+	aria-roledescription={dict.ui.carouselRole}
+	aria-label={dict.ui.carouselLabel}
 	data-hero-carousel
+	data-status-template={dict.ui.photoOf}
 >
 	<div class="absolute inset-0 overflow-hidden">
 		<div class="hero-track flex h-full" data-hero-track>
@@ -41,7 +49,7 @@ const slides = photos.filter((photo) => !photo.src.endsWith("church-7.png"));
 	<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"></div>
 	<div class="relative mx-auto flex min-h-[70vh] max-w-6xl items-end px-5 pt-24 pb-24 md:px-8">
 		<div class="max-w-xl text-white">
-			<p class="text-sm tracking-[0.22em] uppercase text-white/80">{parish.place}</p>
+			<p class="text-sm tracking-[0.22em] uppercase text-white/80">{dict.parish.place}</p>
 			<slot />
 		</div>
 	</div>
@@ -51,7 +59,7 @@ const slides = photos.filter((photo) => !photo.src.endsWith("church-7.png"));
 				type="button"
 				class="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/70 bg-black/35 text-white"
 				data-hero-prev
-				aria-label="Предишна снимка"
+				aria-label={dict.ui.prevPhoto}
 			>
 				‹
 			</button>
@@ -59,7 +67,7 @@ const slides = photos.filter((photo) => !photo.src.endsWith("church-7.png"));
 				type="button"
 				class="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/70 bg-black/35 text-white"
 				data-hero-next
-				aria-label="Следваща снимка"
+				aria-label={dict.ui.nextPhoto}
 			>
 				›
 			</button>
@@ -72,7 +80,7 @@ const slides = photos.filter((photo) => !photo.src.endsWith("church-7.png"));
 						type="button"
 						class="hero-dot min-h-11 min-w-8"
 						data-hero-dot={index}
-						aria-label={`Снимка ${index + 1}: ${photo.alt}`}
+						aria-label={dict.ui.photoN.replace("{n}", String(index + 1)).replace("{alt}", photo.alt)}
 						aria-current={index === 0 ? "true" : undefined}
 					/>
 				))
@@ -144,6 +152,7 @@ const slides = photos.filter((photo) => !photo.src.endsWith("church-7.png"));
 		const dots = [...carousel.querySelectorAll("[data-hero-dot]")];
 		const status = carousel.querySelector("[data-hero-status]");
 		const count = carousel.querySelector("[data-hero-count]");
+		const statusTemplate = carousel.getAttribute("data-status-template") ?? "Photo {n} of {total}. {alt}";
 		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		let index = 0;
 		let trackIndex = 1;
@@ -169,7 +178,12 @@ const slides = photos.filter((photo) => !photo.src.endsWith("church-7.png"));
 				else dot.removeAttribute("aria-current");
 			});
 			const alt = slides[index]?.getAttribute("alt") ?? "";
-			if (status) status.textContent = `Снимка ${index + 1} от ${slides.length}. ${alt}`;
+			if (status) {
+				status.textContent = statusTemplate
+					.replace("{n}", String(index + 1))
+					.replace("{total}", String(slides.length))
+					.replace("{alt}", alt);
+			}
 			if (count) count.textContent = `${index + 1} / ${slides.length}`;
 		}
 

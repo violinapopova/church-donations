@@ -10,6 +10,11 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
 	site: "https://hramsvetipanteleimon.com",
+	i18n: {
+		locales: ["bg", "en", "ru"],
+		defaultLocale: "bg",
+		routing: { prefixDefaultLocale: false },
+	},
 	adapter: process.env.VERCEL ? vercel() : node({
 		mode: "standalone",
 	}),
@@ -17,6 +22,14 @@ export default defineConfig({
 	integrations: [
 		react(),
 		sitemap({
+			i18n: {
+				defaultLocale: "bg",
+				locales: {
+					bg: "bg-BG",
+					en: "en",
+					ru: "ru",
+				},
+			},
 			filter: (page) => !page.includes("/donate/thanks") && !page.includes("/api/"),
 			serialize(item) {
 				if (item.url !== "https://hramsvetipanteleimon.com/" && item.url.endsWith("/")) {

@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import { getDictionary, getPhotos, type Locale } from "../i18n";
+
+interface Props {
+	locale: Locale;
+	slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const dict = getDictionary(locale);
+const page = dict.pages[slug];
+if (!page) {
+	throw new Error(`Missing page: ${slug}`);
+}
+
+const photos = getPhotos(locale);
+const rosenPhoto = photos.find((photo) => photo.src.endsWith("church-10.png"));
+---
+
+<Base title={`${page.title} — ${dict.parish.name}, ${dict.parish.place}`} description={page.description} locale={locale}>
+	<article class="mx-auto max-w-3xl px-5 py-14 md:px-8">
+		<p class="text-sm tracking-[0.18em] text-muted uppercase">{dict.parish.place}</p>
+		<h1 class="mt-3 font-display text-5xl">{page.title}</h1>
+		<p class="mt-5 text-lg leading-8">{page.lead}</p>
+		{
+			slug === "projects" && rosenPhoto && (
+				<figure class="mt-8">
+					<img
+						src={rosenPhoto.src}
+						alt={rosenPhoto.alt}
+						class="w-full"
+						width="700"
+						height="482"
+					/>
+					<figcaption class="mt-2 text-sm text-muted">{dict.ui.gatheringCaption}</figcaption>
+				</figure>
+			)
+		}
+		{
+			slug === "events" && (
+				<ol class="mt-10 space-y-6 border-t border-line pt-8">
+					{dict.events.map((item) => (
+						<li>
+							<p class="font-mono text-sm text-muted">{item.when}</p>
+							<p class="mt-1 leading-7">{item.text}</p>
+						</li>
+					))}
+				</ol>
+			)
+		}
+		{
+			page.body.length > 0 && (
+				<div class="mt-8 space-y-4 leading-7">
+					{page.body.map((paragraph) => (
+						<p>
+							{slug === "contacts" && paragraph === dict.parish.phone ? (
+								<a class="underline decoration-dash underline-offset-4" href="tel:+359877264772">{paragraph}</a>
+							) : (
+								paragraph
+							)}
+						</p>
+					))}
+				</div>
+			)
+		}
+		{slug === "gallery" && (
+			<>
+				<div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
+					{photos.map((photo) => (
+						<img src={photo.src} alt={photo.alt} class="aspect-[3/2] w-full object-cover" width="700" height="467" />
+					))}
+				</div>
+				<p class="mt-4 text-sm text-muted">{dict.ui.galleryCredit}: {dict.storySources[0].publisher}</p>
+			</>
+		)}
+	</article>
+</Base>

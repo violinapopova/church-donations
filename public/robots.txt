@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /donate/thanks
+Disallow: /en/donate/thanks
+Disallow: /ru/donate/thanks
 Disallow: /api/
 
 Sitemap: https://hramsvetipanteleimon.com/sitemap-index.xml

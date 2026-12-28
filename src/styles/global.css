@@ -80,6 +80,10 @@ button {
 	position: static;
 }
 
+.lang-switch {
+	letter-spacing: 0.04em;
+}
+
 body.is-home .site-header {
 	position: fixed;
 	inset-inline: 0;

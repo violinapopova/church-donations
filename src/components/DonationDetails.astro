@@ -1,22 +1,30 @@
 ---
 import { account, formatIban } from "../data/site";
+import { fill, getDictionary, type Locale } from "../i18n";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
 
 const facts = [
-	{ label: "Клиент", value: account.holder },
-	{ label: "ЕИК / БУЛСТАТ", value: account.eik },
-	{ label: "Банка", value: account.bank },
+	{ label: dict.ui.client, value: account.holder },
+	{ label: dict.ui.eik, value: account.eik },
+	{ label: dict.ui.bank, value: dict.bankName },
 	{ label: "BIC", value: account.bic },
 	{ label: "IBAN", value: formatIban(account.iban) },
-	{ label: "Валута", value: account.currency },
-	{ label: "Основание", value: "Дарение за храма" },
+	{ label: dict.ui.currency, value: account.currency },
+	{ label: dict.ui.purpose, value: dict.ui.purposeValue },
 ];
 ---
 
 <p class="text-lg leading-8">
-	Банков превод в евро по сметката на {account.holder}.
+	{fill(dict.ui.bankTransfer, { holder: account.holder })}
 </p>
 <p class="mt-4 text-lg leading-8 text-[#b42318]">
-	<strong>Важно!</strong> Името на клиента трябва да е изписано с главни букви: {account.holder}
+	<strong>{dict.ui.important}</strong> {fill(dict.ui.capitalLetters, { holder: account.holder })}
 </p>
 
 <dl class="mt-8 divide-y divide-line border-y border-line">
@@ -33,11 +41,11 @@ const facts = [
 </dl>
 
 <button type="button" data-copy-iban class="mt-8 border border-ink px-5 py-2 text-base tracking-wide">
-	Копирай IBAN
+	{dict.ui.copyIban}
 </button>
 <p data-copy-status class="mt-3 text-sm text-muted" role="status"></p>
 
-<script>
+<script define:vars={{ copiedIban: dict.ui.copiedIban, copyFailed: dict.ui.copyFailed }}>
 	const button = document.querySelector("[data-copy-iban]");
 	const status = document.querySelector("[data-copy-status]");
 	const iban = "BG52IABG80981402442201";
@@ -45,9 +53,9 @@ const facts = [
 	button?.addEventListener("click", async () => {
 		try {
 			await navigator.clipboard.writeText(iban);
-			if (status) status.textContent = "IBAN е копиран.";
+			if (status) status.textContent = copiedIban;
 		} catch {
-			if (status) status.textContent = "Копирането не успя. Маркирайте IBAN и го копирайте ръчно.";
+			if (status) status.textContent = copyFailed;
 		}
 	});
 </script>

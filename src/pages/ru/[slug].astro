@@ -1,0 +1,12 @@
+---
+import SlugPage from "../../views/SlugPage.astro";
+import { ru } from "../../i18n/ru";
+
+export function getStaticPaths() {
+	return Object.keys(ru.pages).map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<SlugPage locale="ru" slug={slug ?? ""} />
