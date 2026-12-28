@@ -61,6 +61,36 @@ button {
 	border-radius: 9999px;
 }
 
+.btn-action,
+.btn-hero {
+	cursor: pointer;
+	transition:
+		background-color 160ms ease,
+		border-color 160ms ease,
+		color 160ms ease;
+}
+
+.btn-action:hover {
+	background: var(--color-ink);
+	color: var(--color-cream);
+}
+
+.btn-action:active {
+	background: #8a7040;
+	border-color: #8a7040;
+	color: #fff;
+}
+
+.btn-hero:hover {
+	background: rgba(255, 255, 255, 0.18);
+}
+
+.btn-hero:active {
+	background: #fff;
+	border-color: #fff;
+	color: var(--color-ink);
+}
+
 .site-header {
 	position: sticky;
 	top: 0;
